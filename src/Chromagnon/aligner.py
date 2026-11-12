@@ -310,7 +310,7 @@ class Chromagnon(object):
 
     def setDefaultOutPutDir(self, outdir=None):
         if outdir and not os.path.isdir(outdir):
-            os.path.makedirs(outdir)
+            os.makedirs(outdir)
         self.outdir = outdir
 
     #def setMicroscopeMap(self, fn=None, set2holder=False):

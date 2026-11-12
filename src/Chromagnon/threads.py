@@ -79,7 +79,7 @@ class ThreadWithExc(threading.Thread):
         thread, to get the identity of the thread represented by this
         instance.
         """
-        if not self.isAlive():
+        if not self.is_alive():
             raise threading.ThreadError("the thread is not active")
 
         # do we have it cached?
@@ -106,7 +106,7 @@ class ThreadWithExc(threading.Thread):
         if sys.version_info.major >= 3 and sys.version_info.minor >= 3:
             clk0 = time.perf_counter()
         else:
-            clk0 = time.clock()
+            clk0 = time.perf_counter()
         #clk0 = time.perf_counter()
         
         OLD_SCIK = fftmanager.SCIK
@@ -165,7 +165,7 @@ class ThreadWithExc(threading.Thread):
         try:
             # calibration
             for index, fn in enumerate(fns):
-                #clk0 = time.clock()
+                #clk0 = time.perf_counter()
                 # calculation
                 if not chromformat.is_chromagnon(fn):
                     tstf = time.strftime('%Y %b %d %H:%M:%S', time.localtime())
@@ -253,7 +253,7 @@ class ThreadWithExc(threading.Thread):
                         an.saveParm()
 
                     currlist = None
-                    #clk1 = time.clock()
+                    #clk1 = time.perf_counter()
                     #print('Done seconds', (clk1-clk0))
 
                     an.close()
@@ -262,7 +262,7 @@ class ThreadWithExc(threading.Thread):
                     if sys.version_info.major >= 3 and sys.version_info.minor >= 3:
                         clk1 = time.perf_counter()
                     else:
-                        clk1 = time.clock()
+                        clk1 = time.perf_counter()
                     #clk1 = time.perf_counter()
                     self.echo('time taken=%.2f sec' % (clk1-clk0))
                     clk0 = clk1
@@ -307,7 +307,7 @@ class ThreadWithExc(threading.Thread):
                     if sys.version_info.major >= 3 and sys.version_info.minor >= 3:
                         clk1 = time.perf_counter()
                     else:
-                        clk1 = time.clock()
+                        clk1 = time.perf_counter()
                     self.echo('time taken=%.2f sec' % (clk1-clk0))
                     clk0 = clk1
 
@@ -681,7 +681,7 @@ class ThreadFlat(ThreadWithExc):
 
         try:
             # calibration
-            #clk0 = time.clock()
+            #clk0 = time.perf_counter()
             #an = aligner.Chromagnon(fn)
             #if not hasattr(an.img, 'hdr') or an.img.hdr.type != flatConv.IDTYPE:
             if not flatConv.is_flat(fn):
@@ -694,7 +694,7 @@ class ThreadFlat(ThreadWithExc):
 
                 #out = aligner.Chromagnon(flatFile)
                 wx.PostEvent(self.notify_obj, MyEvent(EVT_VIEW_ID, [flatFile]))#out]))
-                #clk1 = time.clock()
+                #clk1 = time.perf_counter()
                 #an.close()
             else:
                 print('The file is a flat file')

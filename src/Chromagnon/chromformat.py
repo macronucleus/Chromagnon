@@ -1,6 +1,7 @@
 
 import os, csv, sys
 import numpy as N
+import numpy as np # needed to eval() text like 'np.float64(1.0)' written with numpy>=2.0
 from scipy import ndimage as nd
 
 from Priithon import imgio
@@ -511,9 +512,9 @@ def summarizeAlignmentData(fns, outfn='', refwave=0, calc_rotmag=True, npxls=(64
                             wtr.writerow([r.file, t, wave] + list(dev) + [ss])
                         else:
                             dev2 = dev.copy()
-                            dev[:3] = N.round_(dev2[:3][::-1], 3)
-                            dev[3:6] = N.round_(dev2[4:7][::-1], 4)
-                            dev[6] = N.round_(dev2[3], 4)
+                            dev[:3] = N.round(dev2[:3][::-1], 3)
+                            dev[3:6] = N.round(dev2[4:7][::-1], 4)
+                            dev[6] = N.round(dev2[3], 4)
                             wtr.writerow([r.file, t, wave] + list(dev))
 
                     #else:

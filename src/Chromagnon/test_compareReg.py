@@ -134,7 +134,7 @@ def compare(fns, methods=METHODS, refwave=0, tz={1:0}, t=0, out=None, imgsize=51
                 if an.img.nz > 1:
                     img = an.img.get3DArr(w=w, t=t)
 
-                    zs = N.round_(N.array(an.refzs)-tz[w]).astype(N.int)
+                    zs = N.round(N.array(an.refzs)-tz[w]).astype(int)
 
                     if zs.max() >= an.img.nz:
                         zsbool = (zs < an.img.nz)
@@ -151,7 +151,7 @@ def compare(fns, methods=METHODS, refwave=0, tz={1:0}, t=0, out=None, imgsize=51
                 #initguess[:3] = ret[w,1:4] # ty,tx,r
                 initguess[3:] = 1#ret[w,5:7] # my, mx
 
-                clk0 = time.clock()
+                clk0 = time.perf_counter()
 
                 try:
                     ty,tx,r,my,mx = ch.alignfuncs.iteration(imgyx, an.refyx, maxErr=an.maxErrYX, niter=an.niter, phaseContrast=an.phaseContrast, initguess=initguess, echofunc=an.echofunc, max_shift_pxl=an.max_shift_pxl, if_failed=an.if_failed)
@@ -159,7 +159,7 @@ def compare(fns, methods=METHODS, refwave=0, tz={1:0}, t=0, out=None, imgsize=51
                     if an.phaseContrast:
                         ty,tx,r,my,mx = ch.alignfuncs.iteration(imgyx, an.refyx, maxErr=an.maxErrYX, niter=an.niter, phaseContrast=False, initguess=initguess, echofunc=an.echofunc, max_shift_pxl=an.max_shift_pxl, if_failed=an.if_failed)
 
-                clk1 = time.clock()
+                clk1 = time.perf_counter()
                 tt = clk1-clk0
 
                 diff = N.abs(truth - (ty,tx,r,my,mx))
@@ -195,7 +195,7 @@ def _echo(msg, skip_notify=False):
 
 def summarize(csvs, out=None):
     if not out:
-        out = os.path.commomprefix(csvs)
+        out = os.path.commonprefix(csvs)
 
     o = open(out, 'w')
     cwtr = csv.writer(o)

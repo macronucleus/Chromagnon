@@ -56,7 +56,7 @@ def measureSaturation(a3d, force_calc_neighbor=False, ret_fraction=False):
     """
     try:
         ii = N.iinfo(a3d.dtype)
-    except ValueError: # N.float
+    except ValueError: # float
         return 0, 0
     
     if a3d.max() == ii.max:
@@ -1143,7 +1143,7 @@ def cleanUpNonLinear(yxs, region):
     medfilt = N.empty_like(yxs)
 
     for d, a in enumerate(yxs):
-        medfilt[d] = ndimage.filters.median_filter(a, size=5)#3)
+        medfilt[d] = ndimage.median_filter(a, size=5)#3)
 
     return N.where(region, yxs, medfilt)
 

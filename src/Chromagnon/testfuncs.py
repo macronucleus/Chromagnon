@@ -104,7 +104,7 @@ def prepImg4Affine(fn, w=None, phaseContrast=True):
 
     yz = alignfuncs.iterationXcor(imgyz, an.refyz, maxErr=an.maxErrZ, niter=an.niter, phaseContrast=an.phaseContrast, echofunc=an.echofunc)
 
-    zs = N.round(an.refzs-yz[1]).astype(N.int)
+    zs = N.round(an.refzs-yz[1]).astype(int)
     if zs.max() >= an.img.nz:
         zsbool = (zs < an.img.nz)
         zsinds = N.nonzero(zsbool)[0]
@@ -203,14 +203,14 @@ def prepareImg(fn, chrom=None, aligned=False, z=None, w=None):
                 arr = N.max(arr, axis=0)
     elif z is None:
         arr3D = an.get3DArr(w=w)
-        zs = N.round(an.refzs-an.alignParms[0,w,0]).astype(N.int)
+        zs = N.round(an.refzs-an.alignParms[0,w,0]).astype(int)
         arr = alignfuncs.prep2D(arr3D, zs=zs)
     else:
         #z0 = int(round(z - an.alignParms[0,w,0]))
         try:
             len(z)
             z0 = N.round(N.array(z) - an.alignParms[0,w,0])
-            arr = N.max(an.get3DArr(w=w, zs=z0.astype(N.int)), axis=0)
+            arr = N.max(an.get3DArr(w=w, zs=z0.astype(int)), axis=0)
         except TypeError:
             z0 = int(round(z - an.alignParms[0,w,0]))
             arr = an.img.getArr(w=w, z=z0)
@@ -392,8 +392,8 @@ def beads_analyzeBeads(fn, thre_sigma=1., beads_sigma_max=3, refwave=0, nbeads=6
             amax,z,y,x = U.findMax(arr)
             zyx = N.array((z,y,x), N.float32)
             #found.append(zyx)
-            zyx0 = N.where(zyx > simres, zyx - simres, 0).astype(N.int)
-            zyx1 = N.where(zyx + simres < shape, zyx + simres + 1, shape).astype(N.int)
+            zyx0 = N.where(zyx > simres, zyx - simres, 0).astype(int)
+            zyx1 = N.where(zyx + simres < shape, zyx + simres + 1, shape).astype(int)
             rmslice = [slice(*zyx) for zyx in zip(zyx0, zyx1)]
 
             if failed > nbeads:
@@ -881,7 +881,7 @@ def beads_pearson(fns, chroms=None, refwave=None):
 
         ps.append([])
         h = imgio.Reader(fn) #mrcIO.MrcReader(fn)
-        waves = range(h.hdr.NumWaves)
+        waves = range(int(N.ravel(h.hdr.NumWaves)[0]))
         a = h.get3DArr(w=refwave0)
 
         for w in waves:
@@ -948,10 +948,10 @@ def csv_summarize(csvs):
                 r = csv.reader(h)
                 title = next(r)
                 ntitle, nstr = title[1:3]
-                titles = r.next()[1:]
-                res = r.next()[1:]
+                titles = next(r)[1:]
+                res = next(r)[1:]
                 next(r) # std
-                stds = r.next()[1:]
+                stds = next(r)[1:]
 
             if i == 0:
                 title = ['calib_well', 'target_well', ntitle] + titles + ['std_'+t for t in titles]
@@ -1789,7 +1789,7 @@ def align2D(fn, npxls, t=0):
         if an.img.nz > 1:
             img = an.img.get3DArr(w=w, t=t)
 
-            zs = N.round(N.array(an.refzs)).astype(N.int)
+            zs = N.round(N.array(an.refzs)).astype(int)
 
             if zs.max() >= an.img.nz:
                 zsbool = (zs < an.img.nz)
