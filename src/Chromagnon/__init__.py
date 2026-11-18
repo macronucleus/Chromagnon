@@ -28,7 +28,6 @@ reload(threads)
 # case1: python -m chromagnon.py
 # case2: python chromagnon.py
 if not '-m' in sys.argv and not sys.argv[0].endswith('chromagnon.py'):
-    print(sys.argv)
     try:
         from . import chromagnon
     except (ValueError, ImportError):
