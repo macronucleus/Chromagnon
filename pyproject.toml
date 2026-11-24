@@ -1,5 +1,6 @@
 [build-system]
-requires = ["setuptools>=64"]
+# setuptools 77 reads the SPDX license expression below (PEP 639).
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +8,8 @@ name = "Chromagnon"
 dynamic = ["version"]
 description = "Image alignment software for multi-color fluorescence microscopy"
 readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE.md"]
 authors = [{ name = "Atsushi Matsuda" }]
 requires-python = ">=3.8"
 dependencies = [

@@ -1,5 +1,6 @@
 
 __author__ = "Atsushi Matsuda"
+__license__ = "GPL-2.0-or-later"
 
 import sys
 if sys.version_info.major == 3:
