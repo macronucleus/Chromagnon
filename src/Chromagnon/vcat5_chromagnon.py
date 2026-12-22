@@ -67,7 +67,7 @@ if __name__ == '__main__':
 
     ref = options.reference
     fn, out = options.targets
-    outdir = tempfile.gettempdir()
+    outdir = tempfile.mkdtemp(prefix='chromagnon_') # private (0700), not the shared temp dir
     suffix = aligner.IMG_SUFFIX
     ext = aligner.WRITABLE_FORMATS[0]
 
@@ -116,7 +116,7 @@ if __name__ == '__main__':
         os.remove(ref2)
     if fn != fn2 and os.path.isfile(fn2):
         os.remove(fn2)
-    os.remove(outfn)
+    shutil.rmtree(outdir, ignore_errors=True) # also removes the chromagnon file
     
     print('done')
 

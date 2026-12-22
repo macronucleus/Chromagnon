@@ -8,7 +8,7 @@ from Priithon.imgio import Mrc
 
 from . import aligner, alignfuncs, cutoutAlign
 
-import os, tempfile
+import os, tempfile, ast
 
 def prepImg4AffineZ(fn, w=None, phaseContrast=True):
     an = aligner.Chromagnon(fn)
@@ -1508,7 +1508,7 @@ def makeHdrFromRdr(rdr):
         #        hdr.wave[:rdr.nw] = rdr.wave[:rdr.nw]
         hdr.d = rdr.pxlsiz[::-1]
         if 'Instrument' in rdr.metadata:
-            hdr.LensNum = eval(rdr.metadata['Instrument']['Objective']['ID'].split(':')[1])
+            hdr.LensNum = ast.literal_eval(rdr.metadata['Instrument']['Objective']['ID'].split(':')[1])
 
     return hdr
 

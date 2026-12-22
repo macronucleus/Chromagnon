@@ -1,5 +1,5 @@
 
-import os, sys, csv, itertools
+import os, sys, csv, itertools, ast
 import numpy as N
 import wx, wx.lib.mixins.listctrl as listmix
 import wx.lib.agw.aui as wxaui # from wxpython4.0, wx.aui does not work well, use this instead
@@ -7,6 +7,19 @@ import wx.lib.agw.aui as wxaui # from wxpython4.0, wx.aui does not work well, us
 from Priithon import commonfuncs as C, microscopy, guiFuncs as G
 from Priithon.ndviewer import main as aui
 from Priithon import Mrc
+
+_LOCAL_TMPDIR = None
+def _localTmpDir():
+    """
+    a private temporary directory (mode 0700) for this process,
+    instead of a fixed file name in the shared temp directory
+    """
+    global _LOCAL_TMPDIR
+    if _LOCAL_TMPDIR is None or not os.path.isdir(_LOCAL_TMPDIR):
+        import tempfile, atexit, shutil
+        _LOCAL_TMPDIR = tempfile.mkdtemp(prefix='Chromagnon_')
+        atexit.register(shutil.rmtree, _LOCAL_TMPDIR, True)
+    return _LOCAL_TMPDIR
 
 if sys.version_info.major == 2:
     import aligner, alignfuncs as af, chromformat
@@ -147,7 +160,7 @@ class ChromagnonPanel(wx.Panel):
         """
         save a '.local' file and opens new image viewer
         """
-        import wx, tempfile
+        import wx
         from Priithon import imgio
         from Priithon.all import Y
 
@@ -196,7 +209,7 @@ class ChromagnonPanel(wx.Panel):
             a = N.zeros(self.clist.mapyx.shape[-3:], N.uint8)
             pz = py = px = 1
 
-        out = os.path.join(tempfile.gettempdir(), 'Chromagnon.local.tif')
+        out = os.path.join(_localTmpDir(), 'Chromagnon.local.tif')
 
         wtr = imgio.Writer(out)
         wtr.setPixelSize(pz=pz, py=py, px=px)
@@ -440,11 +453,11 @@ class ChromagnonList(wx.ListCtrl,
 
     def getWaveListIndex(self, wave):
         count = self.GetItemCount()
-        waves = [eval(self.GetItem(row, 0).GetText()) for row in range(count)]
+        waves = [ast.literal_eval(self.GetItem(row, 0).GetText()) for row in range(count)]
         return waves.index(wave)
 
     def getWaveIndex(self, index):
-        wave = eval(self.GetItem(index, 0).GetText())
+        wave = ast.literal_eval(self.GetItem(index, 0).GetText())
         return list(self.wave).index(wave)
         
     def readFile(self):
@@ -534,7 +547,7 @@ class ChromagnonList(wx.ListCtrl,
         col: column
         data: string
         """
-        val = eval(data)
+        val = ast.literal_eval(data)
         w = self.getWaveIndex(index)
         if col:
             self.alignParms[self.t, w, col-1] = val

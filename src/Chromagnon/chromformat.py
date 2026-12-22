@@ -1,7 +1,6 @@
 
-import os, csv, sys
+import os, csv, sys, ast, re
 import numpy as N
-import numpy as np # needed to eval() text like 'np.float64(1.0)' written with numpy>=2.0
 from scipy import ndimage as nd
 
 from Priithon import imgio
@@ -277,9 +276,11 @@ class ChromagnonReader(object):
 
 
     def eval(self, val):
+        # values are plain numbers, or 'np.float64(1.0)' text written with numpy>=2.0
+        s = re.sub(r'^\s*np\.\w+\((.*)\)\s*$', r'\1', str(val))
         try:
-            return eval(val)
-        except NameError:
+            return ast.literal_eval(s)
+        except (ValueError, SyntaxError):
             return val
 
     def setwaves(self):

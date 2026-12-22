@@ -16,7 +16,7 @@ if __name__ == '__main__':
     warnings.simplefilter('ignore')
     
 # ------------- import basic modules
-import sys, os
+import sys, os, ast
 import six
 import numpy as N
 
@@ -400,18 +400,18 @@ class BatchPanel(wx.Panel):
             if hasattr(dlg, 'refwave_cb') and not (dlg.refwave_cb.GetValue()):
                 refwave = dlg.refwave_choice.GetStringSelection()
                 try:
-                    refwave = eval(refwave)
-                except (TypeError, ValueError):
+                    refwave = ast.literal_eval(refwave)
+                except (TypeError, ValueError, SyntaxError):
                     pass
                 self.extra_parms['refwave'] = refwave
 
             if hasattr(dlg, 'tseriesListChoice'):
                 self.extra_parms['tseries4wave'] = dlg.tseriesListChoice.GetStringSelection()
                 
-            self.extra_parms['zacuur'] = eval(dlg.accurListChoice.GetStringSelection())
+            self.extra_parms['zacuur'] = ast.literal_eval(dlg.accurListChoice.GetStringSelection())
             C.saveConfig(accur=self.extra_parms['zacuur'])
 
-            self.extra_parms['order'] = eval(dlg.orderListChoice.GetStringSelection())
+            self.extra_parms['order'] = ast.literal_eval(dlg.orderListChoice.GetStringSelection())
             C.saveConfig(interpolation_order=self.extra_parms['order'])
             
           #  self.extra_parms['max_shift'] = eval(dlg.maxshift_text.GetValue())
@@ -772,7 +772,7 @@ def command_line():
 
 
         if options.reference_wavelength:
-            options.reference_wavelength = eval(options.reference_wavelength)
+            options.reference_wavelength = ast.literal_eval(options.reference_wavelength)
 
         if options.local:
             options.local = LOCAL_CHOICE[1]

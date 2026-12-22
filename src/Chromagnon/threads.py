@@ -396,7 +396,9 @@ class ThreadWithExc(threading.Thread):
                 #wx.PostEvent(self.notify_obj, MyEvent(EVT_PROGRESS_ID, [0]))
                 self.progress(0)
             else:
-                pass
+                # console mode: report the error instead of silently swallowing it
+                import traceback
+                traceback.print_exc()
         else:
             if self.notify_obj:
                 wx.PostEvent(self.notify_obj, MyEvent(EVT_DONE_ID, [doneref, donetgt, errs]))
